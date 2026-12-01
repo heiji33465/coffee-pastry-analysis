@@ -5,7 +5,4 @@ Created on Tue Dec  1 09:58:45 2026
 
 @author: penghanyiicloud.com
 """
-pandas
-matplotlib
 seaborn
-scipy
