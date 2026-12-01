@@ -26,7 +26,26 @@ st.set_page_config(
 )
 
 # 自動相容 Mac / Windows 中文字型
-plt.rcParams['font.sans-serif'] = ['PingFang TC', 'Arial Unicode MS', 'Microsoft JhengHei', 'SimHei']
+import os
+import urllib.request
+from matplotlib import font_manager
+
+# 自動相容雲端 Linux (Streamlit Cloud) 與本機 Mac / Windows 中文字型
+font_path = "NotoSansTC-Regular.ttf"
+if not os.path.exists(font_path):
+    url = "https://github.com/notofonts/noto-cjk/raw/main/Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf"
+    try:
+        urllib.request.urlretrieve(url, font_path)
+    except Exception:
+        pass
+
+if os.path.exists(font_path):
+    font_manager.fontManager.addfont(font_path)
+    prop = font_manager.FontProperties(fname=font_path)
+    plt.rcParams['font.sans-serif'] = [prop.get_name()]
+else:
+    plt.rcParams['font.sans-serif'] = ['PingFang TC', 'Microsoft JhengHei', 'SimHei', 'Arial Unicode MS']
+
 plt.rcParams['axes.unicode_minus'] = False
 
 
